@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍏 Apple Store MOMOY</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+}
+
+.header{
+text-align:center;
+padding:15px;
+background:rgba(255,255,255,0.06);
+font-weight:bold;
+}
+
+.container{max-width:520px;margin:auto;padding:15px;}
+
+.card{
+background:rgba(255,255,255,0.06);
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+select,input,button{
+width:100%;
+padding:10px;
+margin:6px 0;
+border-radius:8px;
+border:none;
+}
+
+.green{background:#22c55e;color:white;}
+
+.order{
+background:rgba(255,255,255,0.05);
+padding:10px;
+border-radius:10px;
+margin-top:10px;
+}
+
+.status{
+font-size:12px;
+background:#111;
+padding:5px;
+border-radius:6px;
+margin-top:5px;
+}
+
+.countdown{
+font-size:12px;
+color:#00e5ff;
+margin-top:5px;
+}
+
+/* FACE ID ONLY */
+#faceid{
+position:fixed;
+inset:0;
+background:black;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+video{
+width:260px;
+border-radius:20px;
+transform:scaleX(-1);
+}
+
+.statusFace{
+margin-top:10px;
+color:#00ffcc;
+}
+
+.success{
+display:none;
+color:#00ffcc;
+font-weight:bold;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🍏 APPLE GLOBAL STORE MOMOY</div>
+
+<div class="container">
+
+<div class="card">
+<h3>📦 CHECKOUT APPLE PRODUCT</h3>
+
+<select id="product" onchange="setPrice()">
+
+<optgroup label="📱 iPhone">
+<option value="iPhone 11 64GB|6000000">iPhone 11</option>
+<option value="iPhone 11 Pro 512GB|8500000">iPhone 11 Pro</option>
+<option value="iPhone 11 Pro Max 1TB|10500000">iPhone 11 Pro Max</option>
+<option value="iPhone 12 128GB|9000000">iPhone 12</option>
+<option value="iPhone 12 Pro 512GB|9500000">iPhone 12 Pro</option>
+<option value="iPhone 12 Pro Max 1TB|11500000">iPhone 12 Pro Max</option>
+<option value="iPhone 13 128GB|12000000">iPhone 13</option>
+<option value="iPhone 13 Pro 256GB|16000000">iPhone 13 Pro</option>
+<option value="iPhone 13 Pro Max 1TB|17500000">iPhone 13 Pro Max</option>
+<option value="iPhone 14 128GB|14000000">iPhone 14</option>
+<option value="iPhone 14 Pro 256GB|18000000">iPhone 14 Pro</option>
+<option value="iPhone 14 Pro Max 1TB|19500000">iPhone 14 Pro Max</option>
+<option value="iPhone 15 128GB|18000000">iPhone 15</option>
+<option value="iPhone 15 Pro 256GB|22000000">iPhone 15 Pro</option>
+<option value="iPhone 15 Pro Max 1TB|30000000">iPhone 15 Pro Max</option>
+<option value="iPhone 16 256GB|21000000">iPhone 16</option>
+<option value="iPhone 16 Pro 512GB|27000000">iPhone 16 Pro</option>
+<option value="iPhone 16 Pro Max 1TB|35000000">iPhone 16 Pro Max</option>
+<option value="iPhone 17 256GB|20000000">iPhone 17</option>
+<option value="iPhone 17 Pro 512GB|29000000">iPhone 17 Pro</option>
+<option value="iPhone 17 Pro Max 1TB|39000000">iPhone 17 Pro Max</option>
+</optgroup>
+
+<optgroup label="📟 iPad ">
+<option value="iPad 9|7000000">iPad 9</option>
+<option value="iPad 10|9000000">iPad 10</option>
+<option value="iPad 11|10000000">iPad 11</option>
+<option value="iPad Mini 6|9000000">iPad Mini 6</option>
+<option value="iPad Mini 7|10500000">iPad Mini 7</option>
+<option value="iPad Air M2|13000000">iPad Air M2</option>
+<option value="iPad Pro M2 11|19000000">iPad Pro 11 M2</option>
+<option value="iPad Pro M4 1TB|28000000">iPad Pro M4 1TB</option>
+</optgroup>
+
+<optgroup label="💻 MacBook">
+<option value="MacBook Air M1|12000000">Air M1</option>
+<option value="MacBook Air M2|15000000">Air M2</option>
+<option value="MacBook Air M3|18000000">Air M3</option>
+<option value="MacBook Pro M3|26000000">Pro M3</option>
+<option value="MacBook Pro M3 Max|35000000">Pro M3 Max</option>
+<option value="MacBook Pro M4|45000000">Pro M4</option>
+<option value="MacBook NEO 256 GB|10700000">NEW MACBOOK NEO 256 GB</option>
+<option value="MacBook NEO 512 GB|13400000">NEW MACBOOK NEO 512 GB</option>
+</optgroup>
+
+<optgroup label="⌚ Watch FULL">
+<option value="Watch SE|4000000">Watch SE</option>
+<option value="Watch Series 9|8000000">Series 9</option>
+<option value="Watch Ultra 2|15000000">Ultra 2</option>
+</optgroup>
+
+<optgroup label="🎧 AirPods ">
+<option value="AirPods 3|3500000">AirPods 3</option>
+<option value="AirPods Pro 2|5500000">AirPods Pro 2</option>
+<option value="AirPods Max|9000000">AirPods Max</option>
+</optgroup>
+
+</select>
+
+<input id="price" readonly>
+<input id="city" placeholder="Kota">
+<input id="receiver" placeholder="Nama">
+<input id="address" placeholder="Alamat">
+
+<button class="green" onclick="checkout()">💳 Apple Pay Checkout</button>
+</div>
+
+<div class="card">
+<h3>📦 Orders</h3>
+<div id="list"></div>
+</div>
+
+</div>
+
+<!-- FACE ID ONLY ON PAYMENT -->
+<div id="faceid">
+<video id="video" autoplay playsinline></video>
+<div class="statusFace" id="fstatus">Verifying Face ID...</div>
+<div class="success" id="ok">✔ AUTHORIZED</div>
+</div>
+
+<script>
+
+let orders=[];
+
+function setPrice(){
+let p=document.getElementById("product").value.split("|");
+document.getElementById("price").value=p[1];
+}
+setPrice();
+
+/* CHECKOUT -> FACE ID MUNCUL */
+function checkout(){
+document.getElementById("faceid").style.display="flex";
+
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream=>{
+document.getElementById("video").srcObject=stream;
+
+setTimeout(()=>{
+document.getElementById("fstatus").innerText="Scanning Face ID...";
+},1000);
+
+setTimeout(()=>{
+document.getElementById("fstatus").innerText="Authorized ✔";
+document.getElementById("ok").style.display="block";
+
+playDing();
+
+setTimeout(()=>{
+createOrder();
+document.getElementById("faceid").style.display="none";
+},1200);
+
+},2500);
+
+})
+.catch(()=>alert("Camera blocked ❌"));
+}
+
+/* 🔊 SOUND FIX */
+function playDing(){
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let osc=ctx.createOscillator();
+let gain=ctx.createGain();
+
+osc.type="sine";
+osc.frequency.value=880;
+gain.gain.value=0.15;
+
+osc.connect(gain);
+gain.connect(ctx.destination);
+
+osc.start();
+setTimeout(()=>osc.stop(),180);
+}
+
+/* CREATE ORDER */
+function createOrder(){
+
+let p=document.getElementById("product").value.split("|");
+
+let o={
+item:p[0],
+price:p[1],
+city:city.value,
+receiver:receiver.value,
+address:address.value,
+status:"Packing 📦",
+start:Date.now(),
+pack:120000,
+ship:180000,
+transit:300000
+};
+
+orders.push(o);
+render();
+flow(o);
+}
+
+/* FLOW */
+function flow(o){
+setInterval(()=>{
+let t=Date.now()-o.start;
+
+if(t<o.pack)o.status="Packing 📦";
+else if(t<o.ship)o.status="Shipped 🚚";
+else if(t<o.transit)o.status="In Transit ✈️";
+else o.status="Delivered ♾️";
+
+render();
+},1000);
+}
+
+/* RENDER */
+function render(){
+let html="";
+
+orders.forEach(o=>{
+let t=Date.now()-o.start;
+
+let next="";
+if(t<o.pack) next="Packing "+Math.floor((o.pack-t)/1000)+"s";
+else if(t<o.ship) next="Shipping "+Math.floor((o.ship-t)/1000)+"s";
+else if(t<o.transit) next="Transit "+Math.floor((o.transit-t)/1000)+"s";
+else next="Delivered";
+
+html+=`
+<div class="order">
+<b>${o.item}</b><br>
+💰 Rp ${o.price}<br>
+👤 ${o.receiver}<br>
+📍 ${o.city}<br>
+
+<div class="status">${o.status}</div>
+<div class="countdown">⏳ ${next}</div>
+</div>
+`;
+});
+
+list.innerHTML=html;
+}
+
+</script>
+
+</body>
+</html>
